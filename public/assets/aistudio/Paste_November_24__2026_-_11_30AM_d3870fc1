@@ -1,0 +1,1146 @@
+BUILD AN AI-POWERED CONSTRUCTION PROJECT MANAGEMENT & INTELLIGENT INVENTORY PLATFORM
+
+Act as a senior software architect, full-stack engineer, UI/UX designer, database architect, AI engineer and construction project management domain expert.
+
+I want you to design and build a production-oriented, full-stack web application called BuildPilot AI — Intelligent Construction Project Supervisor.
+
+This is NOT a basic stock management application, attendance application or simple ERP dashboard.
+
+It is an AI-powered construction operations management platform that acts as a digital supervisor for multiple building construction projects.
+
+The application must manage the complete construction lifecycle, including:
+
+- Project creation and management.
+- Project locations and site management.
+- Work Orders (WO).
+- Purchase Orders (PO).
+- Bill of Quantities (BOQ).
+- Blueprint and technical document management.
+- Construction scheduling.
+- Material requirement forecasting.
+- Inventory and warehouse management.
+- Procurement and supplier management.
+- Material delivery tracking.
+- Site progress monitoring.
+- Workforce allocation.
+- Project budget monitoring.
+- AI-powered construction supervision.
+- Automated alerts and recommendations.
+- Project deadline and completion tracking.
+
+The central objective is to ensure that every project receives the correct materials, in the correct quantity, at the correct time, without unnecessary advance purchasing, stock shortages, excessive inventory or project delays.
+
+---
+
+1. CORE BUSINESS CONCEPT
+
+The application must operate as an intelligent project supervisor.
+
+For every construction project, it must understand:
+
+1. What work needs to be completed?
+2. When should each activity begin?
+3. When should each activity finish?
+4. What materials are required for each activity?
+5. What quantity of each material is required?
+6. How much material is currently available?
+7. How much material is reserved?
+8. How much material is already ordered?
+9. When will the ordered material arrive?
+10. When should additional materials be purchased?
+11. What is the expected material consumption?
+12. Are there any delivery delays?
+13. Is the project progressing according to its schedule?
+14. Will the project finish before the Work Order deadline?
+15. What actions should the project manager take today?
+
+The system should continuously recalculate its predictions when project progress, material consumption, stock, purchase orders or schedules change.
+
+The AI must behave like an intelligent construction supervisor rather than just a chatbot.
+
+2. TECHNOLOGY STACK
+
+Use the following architecture:
+
+Frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- shadcn/ui or equivalent professional component library.
+- Lucide icons.
+- React Router.
+- TanStack Query.
+
+Backend:
+
+- Node.js.
+- TypeScript.
+- Express.js or an equivalent modular backend framework.
+- REST API architecture.
+- Prisma ORM.
+
+Database:
+
+- PostgreSQL.
+- Supabase PostgreSQL is preferred.
+- Proper relational database design.
+- Database migrations.
+- Transaction-safe inventory operations.
+
+AI:
+
+- Google Gemini API.
+- Use the latest compatible Gemini model available through the configured Google AI Studio environment.
+- Structured JSON responses for document extraction and recommendations.
+- Function calling for authorized application operations.
+- Document understanding for PDF and image uploads.
+
+Storage:
+
+- Supabase Storage or AWS S3.
+- Store blueprints, PDFs, purchase orders, invoices, site photographs and project documents.
+
+Notifications:
+
+- In-app notifications.
+- Firebase Cloud Messaging for Android push notifications.
+- Email integration architecture.
+
+Additional:
+
+- Zod validation.
+- Secure authentication.
+- Role-based access control.
+- Audit logging.
+- Background job architecture.
+- Docker-ready deployment.
+
+Important:
+Never expose API keys or database credentials in frontend code. Use environment variables and server-side API routes.
+
+If a particular service is unavailable in the AI Studio environment, create a clean adapter interface and provide clear setup instructions. Do not replace real integrations with fake data while claiming they are operational.
+
+3. APPLICATION DESIGN AND UI/UX
+
+Build a premium, professional construction management SaaS interface.
+
+Design inspiration:
+
+- Modern enterprise ERP platforms.
+- Linear.
+- Notion.
+- Professional construction management software.
+- Modern project analytics dashboards.
+
+Visual direction:
+
+- Clean white/light background.
+- Dark navy or charcoal typography.
+- Professional blue primary accent.
+- Subtle neutral backgrounds.
+- Green for successful states.
+- Orange for warnings.
+- Red for critical issues.
+- Minimal borders.
+- Consistent spacing.
+- Modern typography.
+- Professional tables.
+- Interactive charts.
+- Responsive layouts.
+
+Avoid:
+
+- Cartoon-style interfaces.
+- Excessive gradients.
+- Unnecessary animations.
+- Oversized dashboard cards.
+- Excessive empty space.
+- Generic template-looking dashboards.
+
+Create:
+
+1. Desktop-first admin dashboard.
+2. Responsive tablet layout.
+3. Mobile-friendly site staff interface.
+4. Reusable components.
+5. Consistent navigation.
+6. Loading, error and empty states.
+7. Search, filtering and pagination.
+
+Use realistic construction-related sample data for the initial demo environment.
+
+4. AUTHENTICATION AND ROLE-BASED ACCESS
+
+Implement secure login and user management.
+
+Support these roles:
+
+1. Super Admin.
+2. Company Admin.
+3. Project Manager.
+4. Site Supervisor.
+5. Storekeeper / Inventory Manager.
+6. Procurement Manager.
+7. Engineer / Technical Staff.
+
+Permissions must be configurable.
+
+Super Admin:
+
+- Full company access.
+- Create and manage projects.
+- Create and manage users.
+- Assign staff.
+- Manage documents.
+- Manage suppliers.
+- Manage stock.
+- Approve purchases.
+- Access financial reports.
+- Configure application settings.
+
+Project Manager:
+
+- Access assigned projects.
+- Manage project schedules.
+- Monitor project progress.
+- View stock and material requirements.
+- Approve authorized site requests.
+- View project financial information according to permissions.
+
+Site Supervisor:
+
+- Access assigned project locations.
+- Update task progress.
+- Record material consumption.
+- Request materials.
+- Upload photographs.
+- Report site issues.
+
+Storekeeper:
+
+- Receive materials.
+- Issue materials.
+- Record returns.
+- Manage warehouse stock.
+- Record damaged materials.
+- Perform authorized stock adjustments.
+
+Procurement Staff:
+
+- Manage suppliers.
+- View material requirements.
+- Prepare purchase requisitions.
+- Create draft purchase orders.
+- Track deliveries.
+
+Engineer:
+
+- Review blueprints.
+- Review BOQ.
+- Update technical task progress.
+- Verify completed work.
+
+Implement both frontend permission checks and backend authorization. Never rely only on hiding navigation items.
+
+Design the database so that the application can support multiple construction companies in the future, even if the first deployment serves one company.
+
+5. PROJECT MANAGEMENT MODULE
+
+Create a complete project management module.
+
+Project creation fields:
+
+- Project ID (automatic).
+- Project name.
+- Client name.
+- Client contact.
+- Project description.
+- Building type.
+- Building area.
+- Number of floors.
+- Project budget.
+- Project manager.
+- Assigned engineers.
+- Assigned supervisors.
+- Site address.
+- GPS latitude and longitude.
+- Project start date.
+- Planned completion date.
+- Actual completion date.
+- Work Order reference.
+- Project status.
+
+Project statuses:
+
+- Draft.
+- Planning.
+- Awaiting Approval.
+- Ready to Start.
+- Active.
+- On Hold.
+- Delayed.
+- Completed.
+- Archived.
+
+Each project must have its own workspace with tabs:
+
+1. Overview.
+2. Documents.
+3. Work Orders.
+4. BOQ.
+5. Schedule.
+6. Material Requirements.
+7. Inventory.
+8. Purchase Orders.
+9. Suppliers.
+10. Site Progress.
+11. Workforce.
+12. Expenses.
+13. Reports.
+14. AI Supervisor.
+
+Support multiple concurrent construction projects.
+
+6. DOCUMENT MANAGEMENT AND AI DOCUMENT ANALYSIS
+
+Allow uploading:
+
+- PDF.
+- JPG.
+- JPEG.
+- PNG.
+- Excel.
+- CSV.
+- DOCX.
+- Supported CAD/BIM exports where possible.
+
+Document categories:
+
+- Architectural blueprint.
+- Structural blueprint.
+- Electrical blueprint.
+- Plumbing blueprint.
+- BOQ.
+- Work Order.
+- Purchase Order.
+- Technical specifications.
+- Construction agreement.
+- Existing project schedule.
+- Supplier quotations.
+- Invoices.
+
+Create document version management.
+
+Every document must be associated with its project and document category.
+
+Use Gemini to analyze uploaded documents.
+
+AI document extraction must attempt to identify:
+
+- Project details.
+- Contract details.
+- Building dimensions.
+- Material names.
+- Material specifications.
+- Required quantities.
+- Measurement units.
+- BOQ item descriptions.
+- Work activities.
+- Planned dates.
+- Milestones.
+- Supplier information.
+- Purchase quantities.
+- Delivery dates.
+
+For blueprints, support visual interpretation of floor plans, dimensions and technical drawings where the document quality permits.
+
+For BOQ documents, extract line items into structured data.
+
+Display extracted information in a review screen.
+
+IMPORTANT:
+AI extraction must never automatically become an approved engineering quantity or contractual record.
+
+Require authorized human verification before approving extracted quantities and specifications.
+
+Maintain the original document, extracted data, verification status and document version.
+
+7. WORK ORDER MANAGEMENT
+
+Build a Work Order module.
+
+Fields:
+
+- WO number.
+- Project.
+- Client.
+- Scope of work.
+- Contract value.
+- Start date.
+- Completion deadline.
+- Milestones.
+- Deliverables.
+- Material specifications.
+- Contract quantities.
+- Payment conditions.
+- Delay penalties.
+- Revision history.
+- Attached documents.
+
+Track work order completion against actual project progress.
+
+Display:
+
+- Total contract value.
+- Completed work.
+- Remaining work.
+- Completion percentage.
+- Deadline.
+- Forecast completion date.
+- Delay risk.
+
+Support revised Work Orders without losing the original contract history.
+
+8. BOQ MANAGEMENT
+
+Build a Bill of Quantities module.
+
+Support:
+
+- BOQ creation.
+- Excel import.
+- PDF extraction.
+- Manual item entry.
+- Material categorization.
+- Unit management.
+- Quantity management.
+- Rate and amount.
+- BOQ revisions.
+- Approval workflow.
+
+Each BOQ item should connect to relevant project activities and material requirements.
+
+Display the estimated total material requirement.
+
+Prevent duplicate material entries caused by different descriptions or units. Support material master mapping and controlled unit conversions.
+
+9. PROJECT SCHEDULING ENGINE
+
+Build a proper construction scheduling module.
+
+Generate a Work Breakdown Structure (WBS).
+
+Example phases:
+
+1. Site preparation.
+2. Excavation.
+3. Foundation.
+4. Structural work.
+5. Brickwork.
+6. Electrical work.
+7. Plumbing.
+8. Plastering.
+9. Flooring.
+10. Painting.
+11. Finishing.
+12. Inspection.
+13. Handover.
+
+Each task must support:
+
+- Task ID.
+- Task name.
+- Project.
+- Phase.
+- Description.
+- Planned start date.
+- Planned end date.
+- Actual start date.
+- Actual end date.
+- Assigned staff.
+- Required workforce.
+- Required skills.
+- Required equipment.
+- Required materials.
+- Dependencies.
+- Priority.
+- Progress percentage.
+- Status.
+- Delay reason.
+
+Create:
+
+- Gantt chart.
+- Calendar view.
+- Timeline view.
+- Kanban view.
+- Project milestone view.
+
+Implement task dependencies and critical-path calculations.
+
+When a task is delayed:
+
+- Identify affected dependent tasks.
+- Calculate schedule impact.
+- Recalculate forecast completion.
+- Identify material delivery date changes.
+- Alert the project manager.
+- Suggest recovery actions.
+
+Allow manual schedule adjustments and maintain a record of changes.
+
+AI can suggest schedules, but authorized staff must approve the initial baseline.
+
+10. INTELLIGENT MATERIAL REQUIREMENT PLANNING
+
+This is a critical module.
+
+Every construction task must be linked to the materials required to complete it.
+
+For example:
+
+Foundation:
+
+- Cement.
+- Steel.
+- Sand.
+- Aggregate.
+- Binding wire.
+
+Electrical:
+
+- Copper cables.
+- Conduits.
+- Junction boxes.
+- Switches.
+- Distribution boards.
+
+Flooring:
+
+- Tiles.
+- Tile adhesive.
+- Grout.
+- Spacers.
+
+For every task, calculate:
+
+- Planned material requirement.
+- Actual material consumption.
+- Remaining material requirement.
+- Expected consumption date.
+- Available stock.
+- Reserved stock.
+- Incoming stock.
+- Shortage quantity.
+- Suggested procurement quantity.
+
+Create a time-based material demand forecast.
+
+Do not assume that all materials should be purchased at the beginning of the project.
+
+Purchase timing must be based on the construction schedule, expected consumption, supplier lead time and safety stock.
+
+11. INVENTORY MANAGEMENT
+
+Build a complete inventory system.
+
+Material categories:
+
+- Cement.
+- Steel.
+- Sand.
+- Aggregate.
+- Bricks.
+- Tiles.
+- Granite.
+- Marble.
+- Electrical cables.
+- Electrical components.
+- PVC pipes.
+- Plumbing fittings.
+- Paint.
+- Primer.
+- Hardware.
+- Safety materials.
+- Tools.
+- Equipment.
+- Other custom materials.
+
+Each material must have:
+
+- Material ID.
+- Name.
+- Category.
+- Brand.
+- Specification.
+- Unit.
+- SKU.
+- Barcode / QR code.
+- Minimum stock.
+- Reorder settings.
+- Standard cost.
+- Supplier references.
+
+Support units:
+
+- Bags.
+- Pieces.
+- Kg.
+- Tonnes.
+- Metres.
+- Kilometres.
+- Litres.
+- Rolls.
+- Square feet.
+- Square metres.
+- Cubic metres.
+- Boxes.
+
+Inventory must support:
+
+- Opening stock.
+- Purchase receipts.
+- Material issues.
+- Consumption.
+- Returns.
+- Damaged stock.
+- Wastage.
+- Transfers.
+- Adjustments.
+- Reservations.
+
+Create central warehouse and project-level storage locations.
+
+Stock must be tracked separately by:
+
+- Company.
+- Warehouse.
+- Project.
+- Storage location.
+- Material.
+
+Important stock calculations:
+
+Physical stock = Opening stock + Received + Returns + Transfers In - Issues - Transfers Out - Approved Losses.
+
+Available stock = Physical stock - Reserved stock.
+
+Incoming stock = Confirmed pending PO quantities, tracked separately from physical stock.
+
+Do not count pending purchases as physically available stock.
+
+Implement transaction-safe stock operations.
+
+Never overwrite stock quantities without creating a corresponding transaction record.
+
+Maintain a complete stock ledger and audit history.
+
+12. PROCUREMENT AND PURCHASE ORDER MANAGEMENT
+
+Build an intelligent procurement module.
+
+Supplier fields:
+
+- Supplier ID.
+- Company name.
+- Contact person.
+- Phone.
+- Email.
+- Address.
+- GSTIN.
+- Supplied products.
+- Payment terms.
+- Average delivery lead time.
+- Historical pricing.
+- Supplier performance.
+
+Purchase requisition workflow:
+
+1. Material requirement identified.
+2. Inventory checked.
+3. Incoming orders checked.
+4. Purchase shortage calculated.
+5. Draft requisition created.
+6. Manager reviews and approves.
+7. Purchase Order generated.
+8. Supplier receives order.
+9. Dispatch status updated.
+10. Material received.
+11. Quantity verified.
+12. Inventory updated.
+
+Purchase Order fields:
+
+- PO number.
+- Project ID.
+- Supplier.
+- Material.
+- Ordered quantity.
+- Unit.
+- Unit price.
+- Tax.
+- Total.
+- Order date.
+- Expected delivery date.
+- Actual delivery date.
+- Received quantity.
+- Pending quantity.
+- Invoice.
+- Status.
+
+Support partial deliveries.
+
+If 100 units are ordered and only 60 are received, record 60 received and 40 pending.
+
+Track overdue orders and supplier delivery performance.
+
+AI may create draft purchase requests but must not commit company funds or send purchase orders without required authorization.
+
+13. AI PROCUREMENT PREDICTION ENGINE
+
+Build a deterministic material procurement calculation engine.
+
+Consider:
+
+- Current physical stock.
+- Reserved stock.
+- Planned task consumption.
+- Actual consumption.
+- Incoming purchase quantities.
+- Supplier lead time.
+- Safety stock.
+- Construction progress.
+- Expected delivery date.
+- Future project schedule.
+
+Basic reorder point:
+
+ROP = Average Daily Consumption × Supplier Lead Time + Safety Stock.
+
+However, use schedule-based future demand as the primary purchasing method for construction materials.
+
+Example:
+
+Project cement requirement: 1,200 bags.
+
+Available stock: 180 bags.
+
+Next task requirement: 250 bags.
+
+Pending confirmed delivery: 100 bags.
+
+The system must calculate the projected shortage and purchase recommendation using the relevant expected dates.
+
+Avoid double purchasing.
+
+Do not recommend buying material that is already covered by available stock or confirmed incoming deliveries.
+
+Show:
+
+- Recommended quantity.
+- Recommended order date.
+- Required arrival date.
+- Reason for recommendation.
+- Calculation breakdown.
+- Supplier lead time.
+- Confidence or data quality.
+
+Allow the admin to approve, reject or modify the recommendation.
+
+14. SITE OPERATIONS AND WORKFORCE
+
+This application is NOT an attendance application.
+
+Workforce management should focus on project execution.
+
+Maintain:
+
+- Worker/team name.
+- Skill category.
+- Assigned project.
+- Assigned task.
+- Number of workers required.
+- Number of workers available.
+- Contractor details.
+- Supervisor.
+- Work allocation.
+
+Allow site supervisors to update:
+
+- Daily work progress.
+- Task completion.
+- Material consumption.
+- Material requests.
+- Site problems.
+- Delays.
+- Site photographs.
+- Delivery confirmation.
+
+Provide an Android-friendly mobile interface.
+
+Allow offline capture of site updates where practical, with safe synchronization when internet connectivity returns.
+
+15. PROJECT LOCATION MANAGEMENT
+
+Each project must have a GPS location.
+
+Support:
+
+- Site address.
+- Latitude and longitude.
+- Interactive map.
+- Project boundaries.
+- Site photographs.
+- Storage locations.
+- Delivery locations.
+- Assigned staff access.
+
+Use Google Maps integration where configured.
+
+Staff should only access the projects and site locations assigned to them.
+
+16. AI CONSTRUCTION SUPERVISOR
+
+Build a conversational AI assistant integrated into the entire application.
+
+Name: BuildPilot AI Supervisor.
+
+The AI must have access to authorized project information through backend functions.
+
+Example functions:
+
+get_project_overview()
+get_project_schedule()
+get_project_progress()
+get_work_order_details()
+get_boq_items()
+get_available_stock()
+get_stock_transactions()
+get_pending_purchase_orders()
+get_overdue_deliveries()
+get_material_forecast()
+get_supplier_information()
+get_project_deadline()
+generate_daily_report()
+create_material_request()
+create_purchase_requisition()
+
+Example questions:
+
+- What materials should we purchase this week?
+- Which project has the highest shortage risk?
+- What deliveries are overdue?
+- How much cement is available in Project A?
+- What is the remaining material requirement?
+- Which materials are overstocked?
+- Will Project B finish before its work order deadline?
+- What work is scheduled for tomorrow?
+- What are the delayed tasks?
+- How much material has been wasted?
+- Which supplier has the best delivery performance?
+- What should the site supervisor prioritize today?
+
+The AI should respond using actual database records.
+
+It must not invent quantities, supplier details, dates or project status.
+
+If information is missing, explicitly state that it is unavailable.
+
+Every recommendation must include its reasoning and relevant source records.
+
+The AI should support:
+
+- Conversational questions.
+- Project summaries.
+- Material recommendations.
+- Schedule analysis.
+- Risk detection.
+- Procurement suggestions.
+- Daily reports.
+- Action recommendations.
+
+Use controlled function calling with backend authorization.
+
+Require explicit human approval for stock adjustments, financial transactions, PO commitments and contractual changes.
+
+17. AUTOMATED ALERTS
+
+Build a notification engine.
+
+Trigger alerts when:
+
+- Material shortage is predicted.
+- Stock falls below safety stock.
+- Purchase delivery is overdue.
+- Partial delivery is recorded.
+- Material consumption is abnormal.
+- Project work is delayed.
+- Work order deadline is at risk.
+- Budget is exceeded.
+- Supplier price changes.
+- Excess material is detected.
+- Project is approaching completion.
+
+Support notification priorities:
+
+- Informational.
+- Warning.
+- Critical.
+
+Provide notification history and acknowledgement status.
+
+18. REPORTING AND ANALYTICS
+
+Create reports for:
+
+Company:
+
+- Total projects.
+- Active projects.
+- Delayed projects.
+- Total procurement value.
+- Total inventory valuation.
+- Pending purchase orders.
+
+Project:
+
+- Project progress.
+- Work order completion.
+- Planned versus actual schedule.
+- Material consumption.
+- Material shortage.
+- Purchase history.
+- Remaining stock.
+- Project expenses.
+- Cost to complete.
+
+Inventory:
+
+- Current stock.
+- Low stock.
+- Excess stock.
+- Damaged materials.
+- Material transfers.
+- Stock valuation.
+
+Procurement:
+
+- Supplier comparison.
+- Purchase price history.
+- Pending deliveries.
+- Overdue deliveries.
+- Purchase requisitions.
+- Procurement expenditure.
+
+Allow export to PDF and Excel.
+
+19. DATABASE DESIGN
+
+Design a normalized relational PostgreSQL database.
+
+Required entities include:
+
+companies
+users
+roles
+permissions
+user_project_assignments
+locations
+projects
+project_members
+project_documents
+document_versions
+work_orders
+work_order_items
+boq_items
+boq_revisions
+materials
+material_categories
+units_of_measure
+warehouses
+warehouse_locations
+stock_balances
+stock_transactions
+stock_reservations
+suppliers
+supplier_products
+purchase_requisitions
+purchase_requisition_items
+purchase_orders
+purchase_order_items
+goods_receipts
+project_phases
+tasks
+task_dependencies
+task_material_requirements
+material_forecasts
+workers
+worker_assignments
+progress_updates
+site_reports
+expenses
+notifications
+ai_recommendations
+ai_alerts
+approval_records
+audit_logs
+
+Implement correct foreign keys, indexes, constraints and relationships.
+
+Use database transactions for stock receiving, issuing, returns and transfers.
+
+Prevent negative stock unless an authorized exception is explicitly configured.
+
+Use immutable stock transaction records and auditable corrections.
+
+Implement tenant isolation and project-level data access restrictions.
+
+20. IMPORTANT DASHBOARD REQUIREMENTS
+
+Create a company-wide admin dashboard.
+
+Display:
+
+- Active projects.
+- Total projects.
+- Delayed projects.
+- Projects approaching deadline.
+- Inventory valuation.
+- Low stock items.
+- Critical material shortages.
+- Pending purchase orders.
+- Overdue deliveries.
+- Pending approvals.
+- Upcoming project milestones.
+
+Include:
+
+- Project progress charts.
+- Material consumption charts.
+- Procurement charts.
+- Project deadline overview.
+- Recent activity.
+- AI alerts.
+
+Create a separate project dashboard containing project-specific information.
+
+21. DEVELOPMENT AND QUALITY REQUIREMENTS
+
+Do not generate only a visual prototype.
+
+Build working functionality with:
+
+- Real database integration.
+- Functional authentication.
+- Role-based access.
+- CRUD operations.
+- API validation.
+- Real stock calculations.
+- Actual stock transaction history.
+- Purchase order workflows.
+- Project schedule management.
+- Notification logic.
+- AI integration.
+- Error handling.
+
+Do not use hardcoded dashboard numbers as actual operational data.
+
+Demo data must be clearly identified as demo data.
+
+Do not implement fake buttons.
+
+Every visible action must work or be explicitly marked as not yet implemented.
+
+Use reusable components and modular code.
+
+Implement:
+
+- Loading indicators.
+- Empty states.
+- Error messages.
+- Form validation.
+- Confirmation dialogs.
+- Success notifications.
+- Responsive tables.
+- Search and filtering.
+- Pagination.
+
+Create proper README documentation and environment variable examples.
+
+Provide database migrations and seed scripts.
+
+22. BUILD EXECUTION INSTRUCTIONS
+
+Build the application incrementally, but maintain one consistent architecture.
+
+FIRST:
+
+- Set up the project.
+- Configure the design system.
+- Create the application shell.
+- Implement authentication.
+- Implement the database schema.
+- Create the admin dashboard.
+- Implement project management.
+
+SECOND:
+
+- Implement document management.
+- Implement WO and BOQ.
+- Implement material master.
+- Implement inventory ledger.
+- Implement stock balances.
+
+THIRD:
+
+- Implement project scheduling.
+- Implement material requirement planning.
+- Implement procurement.
+- Implement purchase orders.
+- Implement supplier management.
+
+FOURTH:
+
+- Implement site operations.
+- Implement notifications.
+- Implement reporting.
+- Implement AI document extraction.
+- Implement AI procurement recommendations.
+- Implement the AI Supervisor.
+
+After every development stage:
+
+1. Check for TypeScript errors.
+2. Check for broken imports.
+3. Check API integration.
+4. Check database relationships.
+5. Test the workflows.
+6. Fix errors before proceeding.
+
+Do not rewrite working modules unnecessarily.
+
+Do not remove previously implemented functionality when adding new features.
+
+Maintain consistent naming conventions and a clear folder structure.
+
+If the complete application cannot be implemented in one generation, complete the current stage properly and continue from the existing codebase rather than generating a disconnected replacement.
+
+FINAL PRODUCT OBJECTIVE
+
+The final application should work like a digital construction operations manager.
+
+An administrator creates a project, uploads its Work Order, BOQ and blueprints, verifies extracted data, establishes the construction schedule and allocates resources.
+
+The system understands what work needs to happen, predicts the materials required for each stage, compares requirements with available stock and incoming deliveries, recommends when to purchase, monitors supplier deliveries and continuously evaluates construction progress.
+
+Site staff update actual execution.
+
+The AI continuously analyzes the updated information and alerts management about shortages, excess stock, delivery delays, wastage, schedule risks and deadline problems.
+
+The most important objective:
+
+NEVER BUY EVERYTHING AT THE BEGINNING. BUY THE RIGHT MATERIALS AT THE RIGHT TIME BASED ON THE ACTUAL CONSTRUCTION SCHEDULE, STOCK POSITION AND PROJECT REQUIREMENTS.
+
+Build a reliable, scalable and professional construction management platform around this principle.

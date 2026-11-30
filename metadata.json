@@ -1,0 +1,6 @@
+{
+  "name": "BuildPilot AI",
+  "description": "AI-powered construction project management, scheduling, deterministic material requirement planning, and intelligent inventory platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
